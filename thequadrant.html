@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Undangan Grand Opening — The Quadrant Hotel KNO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root{
+      --accent:#c49a6c;
+      --muted:#c49a6c;
+      --card-bg: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.06);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      color:var(--muted);
+      background:#292929;
+      line-height:1.45;
+      overflow-x:hidden;
+    }
+    .container{max-width:var(--max-width);margin:0 auto;padding:32px}
+    h1,h2,h3{font-family:'Playfair Display',serif;color:#fff}
+
+    /* Overlay Opening */
+    .overlay{
+      position:fixed;inset:0;
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      background:#000;
+      z-index:9999;
+      transition:opacity 1s ease;
+    }
+    .overlay.hide{opacity:0;pointer-events:none}
+    .overlay-bg{
+      position:absolute;inset:0;
+      width:100%;height:100%;
+      object-fit:cover;
+    }
+    .overlay button{
+      position:relative;
+      padding:14px 24px;
+      font-size:16px;
+      border:none;
+      border-radius:10px;
+      background:#d4af37;
+      color:#111;
+      font-weight:700;
+      cursor:pointer;
+      margin-top:auto;
+      margin-bottom:60px;
+    }
+
+    /* Header Foto Animasi + Zoom */
+    .header-img{
+      width:100%;
+      max-height:800px;
+      overflow:hidden;
+      margin-bottom:30px;
+      opacity:0;
+      transform:translateY(-30px) scale(1.2);
+      transition: all 1.2s ease;
+      border-radius:12px;
+    }
+    .header-img.show{
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+    .header-img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:12px;
+      transition: transform 8s ease;
+    }
+    .header-img.show img{ transform: scale(1.05); }
+
+    /* Hero */
+    .hero{text-align:center;padding:10px 2px;margin-bottom:40px;opacity:0;transform:translateY(30px);transition:all 1s}
+    .hero.show{opacity:1;transform:translateY(0)}
+
+    /* Countdown */
+    .countdown{display:flex;justify-content:center;gap:16px;margin-top:20px;opacity:0;transform:scale(0.9);transition:all 1s}
+    .countdown.show{opacity:1;transform:scale(1)}
+    .countdown .unit{background:var(--card-bg);padding:14px 20px;border-radius:12px;min-width:80px}
+    .countdown strong{display:block;font-size:22px;color:#fff}
+
+    /* Details */
+    .details{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:40px 0;opacity:0;transform:translateY(40px);transition:all 1s}
+    .details.show{opacity:1;transform:translateY(0)}
+    .details .card{background:var(--card-bg);padding:16px 22px;border-radius:12px;flex:1;min-width:200px;text-align:center}
+    .details strong{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+
+    /* Buttons */
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;opacity:0;transform:translateY(40px);transition:all 1s}
+    .actions.show{opacity:1;transform:translateY(0)}
+    .btn{padding:12px 20px;border-radius:10px;background:var(--accent);color:#091014;font-weight:700;text-decoration:none}
+
+    /* Gallery Slider */
+    .gallery{margin:50px 0;text-align:center;opacity:0;transform:translateY(40px);transition:all 1s}
+    .gallery.show{opacity:1;transform:translateY(0)}
+    .gallery h2{margin-bottom:20px}
+    .slides-container {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 100%;
+      height: 700px;
+      margin: 0 auto;
+      border-radius: 12px;
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease;
+      height: 100%;
+    }
+    .slides img {
+      width: 100%;
+      height: 100%;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .slides-container .prev,
+    .slides-container .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      border: none;
+      font-size: 24px;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+    .slides-container .prev { left: 10px; }
+    .slides-container .next { right: 10px; }
+
+    /* Map */
+    .map-container{margin:40px 0;text-align:center;opacity:0;transform:translateY(40px);transition:all 1s}
+    .map-container.show{opacity:1;transform:translateY(0)}
+    .map-container iframe{width:100%;height:300px;border:0;border-radius:12px}
+    .map-container a{margin-top:12px;display:inline-block;}
+
+    /* Socials */
+    .socials{text-align:center;margin:40px 0;opacity:0;transform:translateY(40px);transition:all 1s}
+    .socials.show{opacity:1;transform:translateY(0)}
+    .socials a{margin:0 10px;color:var(--accent);font-size:22px;text-decoration:none}
+
+    /* Footer */
+    footer{text-align:center;padding:20px 0;color:#888;font-size:13px;opacity:0;transform:translateY(20px);transition:all 1s}
+    footer.show{opacity:1;transform:translateY(0)}
+
+    /* Music Control */
+    #music-control{
+      position:fixed;bottom:20px;right:20px;
+      background:var(--accent);color:#424242;border:none;
+      border-radius:50%;width:50px;height:50px;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;font-size:20px;z-index:10000;
+      box-shadow:0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    @media(max-width:600px){
+      .hero h1{font-size:28px}
+      .countdown strong{font-size:18px}
+      .slides-container{height:250px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Musik -->
+  <audio id="bg-music" src="opening.mp3" loop></audio>
+  <button id="music-control" style="display:none"><i class="fas fa-music"></i></button>
+
+  <!-- Overlay Buka Undangan -->
+  <div class="overlay" id="overlay">
+    <img src="backaawal.png" alt="Grand Opening" class="overlay-bg">
+    <button onclick="openInvitation()">Buka Undangan</button>
+  </div>
+
+  <div class="container" id="main" style="display:none">
+    <!-- Header Foto Animasi -->
+    <section class="header-img">
+      <img src="header1.jpeg" alt="Header Foto">
+    </section>
+
+    <section class="hero">
+      <h1>Dear valued business partners,</h1>
+      <p>We invite you to celebrate and cherish the moment of</p>
+      <h1>GRAND OPENING<br>THE QUADRANT HOTEL KNO</h1>
+      <p>Venue :</p>
+      <h3>QUADRANT SKY DINING <br>Rooftop The Quadrant Hotel KNO</h3>
+    </section>
+
+    <section class="details">
+      <div class="card"><strong>Date</strong>Friday, September 26, 2025</div>
+      <div class="card"><strong>Time</strong>17.00 - 21.30 WIB</div>
+      <div class="card"><strong>Location</strong>Komplek Hub, Kualanamu Bizpark Jl. Arteri Block A No. 30</div>
+    </section>
+
+    <!-- Countdown -->
+    <div class="countdown" id="countdown">
+      <div class="unit"><strong id="days">0</strong>Hari</div>
+      <div class="unit"><strong id="hours">0</strong>Jam</div>
+      <div class="unit"><strong id="minutes">0</strong>Menit</div>
+      <div class="unit"><strong id="seconds">0</strong>Detik</div>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="#map">Kunjungi Lokasi</a>
+    </div>
+
+    <!-- GALERI SLIDER -->
+    <section id="gallery" class="gallery">
+      <h2>Quadrant Gallery</h2>
+      <div class="slides-container">
+        <div class="slides" id="slides">
+          <img src="gallery1.jpeg" alt="Galeri 1">
+          <img src="galley2.jpeg" alt="Galeri 2">
+          <img src="galerry3.jpeg" alt="Galeri 3">
+          <img src="gallery1.jpeg" alt="Galeri 4">
+        </div>
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map" class="map-container">
+      <h2>Lokasi Acara</h2>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.817343657584!2d98.6719!3d3.6314!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303131c11d6cfe05%3A0xb5c0d0a0d68c4e6c!2sThe%20Quadrant%20Hotel%20KNO!5e0!3m2!1sid!2sid!4v1693929292837!5m2!1sid!2sid" 
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <a class="btn" href="https://maps.app.goo.gl/PhSRDPD5P7YqQHBs8" target="_blank">Lihat di Google Maps</a>
+    </section>
+
+    <!-- SOSIAL MEDIA -->
+    <div class="socials">
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/6281234567890" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <footer>
+      Created by The Quadrant Hotel KNO
+    </footer>
+  </div>
+
+  <script>
+    // Countdown Timer
+    const targetDate = new Date("2025-09-26T19:00:00+07:00").getTime();
+    const timer = setInterval(()=>{
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      if(distance<0){
+        clearInterval(timer);
+        document.getElementById("countdown").innerHTML = "Acara telah dimulai!";
+        return;
+      }
+      const days = Math.floor(distance/(1000*60*60*24));
+      const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+      const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+      const seconds = Math.floor((distance%(1000*60))/1000);
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    },1000);
+
+    // Overlay buka undangan
+    function openInvitation(){
+      const overlay = document.getElementById('overlay');
+      overlay.classList.add('hide');
+      setTimeout(()=>{ overlay.style.display='none'; }, 1000);
+
+      document.getElementById('main').style.display='block';
+      const music = document.getElementById('bg-music');
+      music.play();
+      document.getElementById('music-control').style.display='flex';
+      document.querySelectorAll('.header-img,.hero,.countdown,.details,.actions,.gallery,.map-container,.socials,footer')
+        .forEach((el,i)=>setTimeout(()=>el.classList.add('show'),300*i));
+    }
+
+    // Kontrol Musik
+    const music = document.getElementById('bg-music');
+    const btn = document.getElementById('music-control');
+    btn.addEventListener('click',()=>{
+      if(music.paused){ music.play(); btn.innerHTML='<i class="fas fa-music"></i>'; }
+      else { music.pause(); btn.innerHTML='<i class="fas fa-pause"></i>'; }
+    });
+
+    // Slider Gallery
+    const slides = document.getElementById('slides');
+    const total = slides.children.length;
+    let index = 0;
+    function updateSlider(){ slides.style.transform=`translateX(-${index*100}%)`; }
+    document.querySelector('.prev').addEventListener('click',()=>{ index=(index-1+total)%total; updateSlider(); });
+    document.querySelector('.next').addEventListener('click',()=>{ index=(index+1)%total; updateSlider(); });
+    updateSlider();
+
+    // Slider otomatis
+    setInterval(()=>{ index = (index + 1) % total; updateSlider(); }, 4000);
+  </script>
+</body>
+</html>

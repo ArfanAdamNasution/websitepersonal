@@ -11,8 +11,8 @@
 
   <style>
     :root{
-      --accent:#c49a6c;
-      --muted:#c49a6c;
+      --accent:#CFB53B;
+      --muted:#CFB53B;
       --card-bg: rgba(255,255,255,0.04);
       --glass: rgba(255,255,255,0.06);
       --max-width:1100px;
@@ -25,7 +25,17 @@
       background:#292929;
       line-height:1.45;
       overflow-x:hidden;
+      transition: background 1s ease;
     }
+    /* Background batik setelah dibuka */
+    body.batik-bg {
+      background-color:#292929;
+      background-image: 
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' fill-opacity='0.08'><rect width='100' height='100' fill='grey'/><path d='M50 10 L60 30 L50 50 L40 30 Z' fill='%23CFB53B'/><circle cx='50' cy='70' r='10' fill='%23CFB53B'/></svg>");
+      background-size:120px 120px;
+      background-attachment:fixed;
+    }
+
     .container{max-width:var(--max-width);margin:0 auto;padding:32px}
     h1,h2,h3{font-family:'Playfair Display',serif;color:#fff}
 
@@ -224,10 +234,13 @@
       <h2>Quadrant Gallery</h2>
       <div class="slides-container">
         <div class="slides" id="slides">
-          <img src="gallery1.jpeg" alt="Galeri 1">
-          <img src="galley2.jpeg" alt="Galeri 2">
-          <img src="galerry3.jpeg" alt="Galeri 3">
-          <img src="gallery1.jpeg" alt="Galeri 4">
+          <img src="image/gallery1.jpeg" alt="Galeri 1">
+          <img src="image/gallery1.jpeg" alt="Galeri 2">
+          <img src="image/gallery1.jpeg" alt="Galeri 3">
+          <img src="image/gallery1.jpeg" alt="Galeri 4">
+          <img src="image/gallery1.jpeg" alt="Galeri 5">
+          <img src="image/gallery1.jpeg" alt="Galeri 6">
+          <img src="image/gallery1.jpeg" alt="Galeri 7">
         </div>
         <button class="prev">&#10094;</button>
         <button class="next">&#10095;</button>
@@ -246,10 +259,12 @@
 
     <!-- SOSIAL MEDIA -->
     <div class="socials">
-      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
-      <a href="https://wa.me/6281234567890" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/the_quadrant_hotel_kno?igsh=b3Rmb3lxbG80cDQ5" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/628116589898" target="_blank"><i class="fab fa-whatsapp"></i></a>
     </div>
-
+    <section id="map" class="map-container">
+      <h2>Thank you to your presence</h2>
+         </section>
     <footer>
       Created by The Quadrant Hotel KNO
     </footer>
@@ -283,6 +298,8 @@
       setTimeout(()=>{ overlay.style.display='none'; }, 1000);
 
       document.getElementById('main').style.display='block';
+      document.body.classList.add("batik-bg"); // Tambahkan background batik
+
       const music = document.getElementById('bg-music');
       music.play();
       document.getElementById('music-control').style.display='flex';
